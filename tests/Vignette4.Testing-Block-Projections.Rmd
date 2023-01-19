@@ -47,14 +47,21 @@ set.seed(42)
 mcia_results <- nipals_multiblock(data_blocks, preproc_method = "colprofile",
                                   num_PCs = 10, tol = 1e-12)
 ```
+
+
 ```{r, fig.dim = c(4, 4), fig.align = 'center'}
-projection_plot(mcia_results, "block", block_name = 'mrna', orders = c(1, 2))
+projection_plot(mcia_results, "global", cex=1.5, color_override='#e0b21bff', orders = c(1, 2))
+```
+
+
+```{r, fig.dim = c(4, 4), fig.align = 'center'}
+projection_plot(mcia_results, "block", block_name = 'mrna', cex=1.5, color_override='#3a8ac2ff', orders = c(1, 2))
 ```
 ```{r, fig.dim = c(4, 4), fig.align = 'center'}
-projection_plot(mcia_results, "block", block_name = 'miRNA', orders = c(1, 2))
+projection_plot(mcia_results, "block", block_name = 'miRNA', cex=1.5, color_override='#d2374bff', orders = c(1, 2))
 ```
 ```{r, fig.dim = c(4, 4), fig.align = 'center'}
-projection_plot(mcia_results, "block", block_name = 'prot', orders = c(1, 2))
+projection_plot(mcia_results, "block", block_name = 'prot', cex=1.5, color_override='#368b5cff', orders = c(1, 2))
 ```
 
 ```{r error=TRUE}
